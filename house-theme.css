@@ -1,0 +1,26 @@
+#home .img-section,
+#home .inline-profile-image {
+    background-image: var(--hero-profile-image);
+    border-color: var(--hero-house-primary);
+}
+
+#home .img-section {
+    box-shadow: 0 0 140px var(--hero-house-glow);
+}
+
+#home .inline-profile-image {
+    box-shadow: 0 4px 12px var(--hero-house-glow);
+}
+
+#home .description-section > hr {
+    border-color: var(--hero-house-secondary);
+}
+
+#home .social-links i,
+#home .cta-group a {
+    border-color: var(--hero-house-primary);
+}
+
+#home .imp-links a:hover {
+    box-shadow: 0 0 8px var(--hero-house-secondary);
+}

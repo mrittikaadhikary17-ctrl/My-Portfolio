@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/jpeg" href="/img/main-page/magic-glass-wand-favicon.png">
+<title>Mrittika — The Wizarding Portfolio</title>
+</head>
+
+<body>
+
+    <!-- Elder Wand cursor (from demo) -->
+    <div id="wand-cursor">
+        <svg viewBox="0 0 120 20" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="elderWood" x1="0" y1="0" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1c1611" />
+                    <stop offset="25%" stop-color="#3d2d22" />
+                    <stop offset="50%" stop-color="#2a1d15" />
+                    <stop offset="75%" stop-color="#4a372a" />
+                    <stop offset="100%" stop-color="#120c08" />
+                </linearGradient>
+                <radialGradient id="lumosGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFFFFF" />
+                    <stop offset="30%" stop-color="#FFF5D0" />
+                    <stop offset="70%" stop-color="#E4CE8F" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#E4CE8F" stop-opacity="0" />
+                </radialGradient>
+            </defs>
+            <path d="
+      M 2,10
+      Q 10,7 18,10 Q 22,12 26,10 L 32,9
+      C 35,6 39,6 42,9 L 48,8.5
+      C 51,5.5 56,5.5 59,8.5 L 67,8
+      C 70,5 75,5 78,8 L 88,7.5
+      C 91,5 95,5 97,7.5 L 112,6.5
+      L 112,5.5 L 97,4.5
+      C 95,2 91,2 88,4.5 L 78,4
+      C 75,1 70,1 67,4 L 59,3.5
+      C 56,0.5 51,0.5 48,3.5 L 42,3
+      C 39,0 35,0 32,3 L 26,2
+      Q 22,0 18,2 Q 10,5 2,2 Z
+    " fill="url(#elderWood)" stroke="#6b523e" stroke-width="0.3" />
+            <circle cx="37" cy="6" r="1.8" fill="#120c08" stroke="#8c6d53" stroke-width="0.4" />
+            <circle cx="53.5" cy="5.5" r="2.2" fill="#120c08" stroke="#8c6d53" stroke-width="0.4" />
+            <circle cx="72.5" cy="5" r="2.5" fill="#120c08" stroke="#8c6d53" stroke-width="0.4" />
+            <circle cx="93" cy="4.5" r="2.8" fill="#120c08" stroke="#8c6d53" stroke-width="0.4" />
+            <circle cx="112" cy="6" r="8" fill="url(#lumosGlow)" />
+            <circle cx="112" cy="6" r="2" fill="#FFFFFF" />
+        </svg>
+    </div>
+
+    <div id="intro">
+        <div id="scene-mount"></div>
+        <div id="torch-overlay"></div>
+        <div class="house-select" id="house-select">
+            <!-- <p class="eyebrow">Choose your house <i class="fa-solid fa-broom"></i></p> -->
+            <div class="ask-house">
+                <p class="eyebrow">Choose your house </p>
+                <img src="img/Hogwarts-page/broom.png" alt="">
+            </div>
+
+            <div class="house-row">
+                <button id="btn-g" class="house-btn gry" data-house="gryffindor">
+                    <img id="gryf" class="grid" src="img/Hogwarts-page/Gryffindor-Logo.png" alt="Gryffindor Logo">
+                    <span>Gryffindor</span>
+                </button>
+                <button id="btn-s" class="house-btn sly" data-house="slytherin">
+                    <img class="grid" src="img/Hogwarts-page/Slytherin-logo.png" alt="Slytherin Logo">
+                    <span>Slytherin</span>
+                </button>
+                <button id="btn-h" class="house-btn huf" data-house="hufflepuff">
+                    <img class="grid" src="img/Hogwarts-page/Huffllepuff-logo.png" alt="Hufflepuff Logo">
+                    <span>Hufflepuff</span>
+                </button>
+                <button id="btn-r" class="house-btn rav" data-house="ravenclaw">
+                    <img class="grid" src="img/Hogwarts-page/Ravenclaw-logo.png" alt="Ravenclaw Logo">
+                    <span>Ravenclaw</span>
+                </button>
+            </div>
+        </div>
+        <p id="orbit-hint">Drag to look around the castle</p>
+        <button id="skip-intro">Skip â€º</button>
+    </div>
+
+        <!-- <canvas id="glitter-canvas"></canvas>
+    <canvas id="trail-canvas"></canvas>
+
+    <main class="site-main">
+      <section id="education" class="section">
+        <div class="container">
+          <h2 class="section-heading">Education</h2>
+          <div class="ornament-divider"><span>âœ¦</span></div>
+          <div id="education-list" class="timeline"></div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <h2 class="section-heading">Projects</h2>
+          <div class="ornament-divider"><span>âœ¦</span></div>
+          <p class="section-subtitle reveal" style="text-align:center; color:#7b7569; margin-top:-0.5rem; margin-bottom:2rem;">A selection of spells cast in code</p>
+          <div id="projects-list" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <h2 class="section-heading">Skills</h2>
+          <div class="ornament-divider"><span>âœ¦</span></div>
+          <p class="reveal" style="text-align:center; color:#7b7569; letter-spacing:0.3em; text-transform:uppercase; font-family:'Cinzel', serif; font-size:0.72rem; margin-bottom:2rem;">The Apothecary â€” potions brewed by mastery</p>
+          <div class="skills-shell">
+            <div class="shelf-top"></div>
+            <div class="shelf-body glass-card">
+              <div id="potion-grid" class="potion-grid"></div>
+            </div>
+            <div class="shelf-bottom"></div>
+          </div>
+          <div class="runes-section reveal">
+            <p class="runes-title">Arcane Runes â€” Technologies Mastered</p>
+            <div id="rune-grid" class="rune-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <h2 class="section-heading">Contact</h2>
+          <div class="ornament-divider"><span>âœ¦</span></div>
+          <div class="contact-layout">
+            <div class="contact-owl reveal from-left">
+              <svg viewBox="0 0 160 200" width="140" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="80" cy="130" rx="42" ry="55" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" />
+                <path d="M38 110 Q10 90 20 140 Q35 155 50 145 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)" stroke-width="1" />
+                <path d="M122 110 Q150 90 140 140 Q125 155 110 145 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)" stroke-width="1" />
+                <ellipse cx="80" cy="72" rx="34" ry="32" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" />
+                <path d="M58 44 L54 26 L65 40 Z" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1" />
+                <path d="M102 44 L106 26 L95 40 Z" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1" />
+                <ellipse cx="80" cy="74" rx="26" ry="24" fill="#141929" stroke="rgba(201,168,76,0.15)" stroke-width="1" />
+                <circle cx="68" cy="70" r="10" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" />
+                <circle cx="92" cy="70" r="10" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1.5" />
+                <circle cx="68" cy="70" r="5.5" fill="#c9a84c" opacity="0.9" />
+                <circle cx="92" cy="70" r="5.5" fill="#c9a84c" opacity="0.9" />
+                <circle cx="68" cy="70" r="3" fill="#06080f" />
+                <circle cx="92" cy="70" r="3" fill="#06080f" />
+                <path d="M77 78 L80 86 L83 78 Z" fill="#c9a84c" opacity="0.8" />
+              </svg>
+              <p>Hedwig awaits</p>
+            </div>
+            <div class="contact-card glass-card reveal from-right">
+              <p class="lead">
+                Whether you have a project in mind, want to collaborate, or wish to exchange owls â€” my inbox is always open.
+              </p>
+              <div class="contact-list">
+                <div class="contact-item">
+                  <span class="icon">âœ‰</span>
+                  <div>
+                    <div class="label">Email</div>
+                    <div class="value">aarav@example.dev</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="icon">â—ˆ</span>
+                  <div>
+                    <div class="label">LinkedIn</div>
+                    <div class="value">linkedin.com/in/aaravsharma</div>
+                  </div>
+                </div>
+                <div class="contact-item">
+                  <span class="icon">â—†</span>
+                  <div>
+                    <div class="label">GitHub</div>
+                    <div class="value">github.com/aaravsharma</div>
+                  </div>
+                </div>
+              </div>
+              <a href="mailto:aarav@example.dev" class="cta-button" style="width:100%;">Send an Owl</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Â© 2024 Aarav Sharma â€” Crafted with magic & code</p>
+    </footer>
+
+    <button id="owl-fab" class="owl-fab" aria-label="Open owl chatbot">
+      <svg viewBox="0 0 100 120" width="32" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="82" rx="28" ry="35" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+        <path d="M22 68 Q6 55 14 88 Q23 98 34 92 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)" stroke-width="0.8" />
+        <path d="M78 68 Q94 55 86 88 Q77 98 66 92 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)" stroke-width="0.8" />
+        <ellipse cx="50" cy="44" rx="24" ry="22" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+        <ellipse cx="50" cy="46" rx="18" ry="16" fill="#141929" />
+        <circle cx="41" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+        <circle cx="59" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+        <circle cx="41" cy="42" r="3.5" fill="#c9a84c" />
+        <circle cx="59" cy="42" r="3.5" fill="#c9a84c" />
+        <circle cx="41" cy="42" r="1.8" fill="#06080f" />
+        <circle cx="59" cy="42" r="1.8" fill="#06080f" />
+        <path d="M47 50 L50 55 L53 50 Z" fill="#c9a84c" opacity="0.8" />
+      </svg>
+    </button>
+
+    <div id="chat-panel" class="chat-panel">
+      <div class="chat-header">
+        <svg viewBox="0 0 100 120" width="28" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="50" cy="82" rx="28" ry="35" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+          <ellipse cx="50" cy="44" rx="24" ry="22" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+          <ellipse cx="50" cy="46" rx="18" ry="16" fill="#141929" />
+          <circle cx="41" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+          <circle cx="59" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+          <circle cx="41" cy="42" r="3.5" fill="#c9a84c" />
+          <circle cx="59" cy="42" r="3.5" fill="#c9a84c" />
+        </svg>
+        <div>
+          <p class="chat-title">Hedwig</p>
+          <p class="chat-subtitle">Aarav's Digital Familiar</p>
+        </div>
+        <div class="chat-status"><span class="chat-status-dot"></span>Online</div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="quick-questions">
+        <button>Skills</button>
+        <button>Projects</button>
+        <button>Contact</button>
+        <button>Hire him</button>
+      </div>
+      <div class="chat-input-row">
+        <input id="chat-input" class="chat-input" placeholder="Ask Hedwig..." />
+        <button id="chat-send" class="chat-send">â†‘</button>
+      </div>
+    </div> -->
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>

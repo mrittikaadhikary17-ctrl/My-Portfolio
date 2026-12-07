@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="contact-api-url" content="http://localhost:3000">
+    <script src="script.js"></script>
+    <script type="module" src="script2.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css">
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="house-theme.css">
+    <link rel="stylesheet" href="cookie-consent.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .potion-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1.1rem;
+        }
+
+        @media (max-width: 1100px) {
+            .potion-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 820px) {
+            .potion-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 560px) {
+            .potion-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .potion-item:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: min(100%, 120px);
+            }
+        }
+
+        #audio-toogle .audio-icon {
+            width: 23px;
+            height: 23px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        #audio-toogle .audio-speaker {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        #audio-toogle .audio-icon-muted {
+            display: none;
+        }
+
+        #audio-toogle[data-audio-state="off"] .audio-icon-playing {
+            display: none;
+        }
+
+        #audio-toogle[data-audio-state="off"] .audio-icon-muted {
+            display: block;
+        }
+
+        #audio-toogle[data-audio-state="on"] {
+            box-shadow: 0 0 12px rgba(232, 194, 107, 0.3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #audio-toogle.audio-control {
+                transition: none;
+            }
+        }
+
+        #about {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* Contact button Ã¢â‚¬â€ Light mode only */
+        :root[data-theme="light"] form button[type="submit"] {
+            background: linear-gradient(180deg, #c6a768, #9c7a40) !important;
+            border: 1px solid #85662c !important;
+            color: #2a1b0b !important;
+        }
+
+        /* Button hover */
+        :root[data-theme="light"] form button[type="submit"]:hover {
+            background: linear-gradient(180deg, #d0b579, #a8864a) !important;
+        }
+    </style>
+    <!-- <link rel="stylesheet" href="https://see.fontimg.com/api/rf5/MVZ6w/YTk4NWQ5NDA1NzkxNDVlOTk2ZGM2ZDc4M2VjNTQ4NTMudHRm/TXJpdHRpa2EgQWRoaWthcnkg/harry-p.png?r=fs&h=81&w=1250&fg=000000&bg=FFFFFF&tb=1&s=65"> -->
+
+
+
+
+
+
+    <link rel="icon" type="image/png" href="/img/main-page/magic-glass.png">
+<title>Mrittika | Wizarding Portfolio</title>
+</head>
+
+<body>
+    <!-- <img src="img/Entrance.jpg" alt=""> -->
+    <audio id="bg-music" src="Bg-audio/harry_potter_hedwigs.mp3" autoplay loop preload="auto" playsinline></audio>
+
+    <header class="navbar">
+        <nav id="primary-navigation" class="nav-links">
+            <a href="#home" class="active" aria-current="location">Home</a>
+            <a href="#about" class="active" aria-current="location">About</a>
+            <a href="#education">Education</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open navigation menu"
+            aria-controls="primary-navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-controls">
+            <button id="audio-toogle" class="control-btn audio-control" type="button" title="Play background music"
+                aria-label="Play background music" aria-pressed="false" data-audio-state="off">
+                <svg class="audio-icon audio-icon-playing" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="audio-speaker" d="M3 9v6h4l5 4V5L7 9H3Z" />
+                    <path d="M15 9a5 5 0 0 1 0 6M17.5 6.5a8.5 8.5 0 0 1 0 11" />
+                    <path d="m19.2 3.2.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+                </svg>
+                <svg class="audio-icon audio-icon-muted" viewBox="0 0 24 24" aria-hidden="true">
+                    <path class="audio-speaker" d="M3 9v6h4l5 4V5L7 9H3Z" />
+                    <path d="m16 9 5 6m0-6-5 6M17.2 3.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z" />
+                </svg>
+            </button>
+            <button id="theme-toggle" class="theme-toggle control-btn" type="button" title="Switch to day mode"
+                aria-label="Switch to day mode" aria-pressed="false">
+                <i class="fa-solid fa-moon moon-icon" aria-hidden="true"></i>
+                <svg class="sun-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <circle cx="16" cy="16" r="6" fill="currentColor" />
+                    <g stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
+                        <path d="M16 2.5v4" />
+                        <path d="M16 25.5v4" />
+                        <path d="M2.5 16h4" />
+                        <path d="M25.5 16h4" />
+                        <path d="m6.45 6.45 2.83 2.83" />
+                        <path d="m22.72 22.72 2.83 2.83" />
+                        <path d="m25.55 6.45-2.83 2.83" />
+                        <path d="m9.28 22.72-2.83 2.83" />
+                    </g>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-wrapper">
+        <div class="horizontal-card">
+            <div id="about" class="description-section">
+                <span class="letter-roll" aria-hidden="true"></span>
+                <h1 class="title">
+
+                    <span class="name">
+                        <a href="https://www.fontspace.com/category/harry-potter"><img
+                                src="https://see.fontimg.com/api/rf5/MVZ6w/YTk4NWQ5NDA1NzkxNDVlOTk2ZGM2ZDc4M2VjNTQ4NTMudHRm/TXJpdHRpa2EgQWRoaWthcnkg/harry-p.png?r=fs&h=81&w=1250&fg=000000&bg=FFFFFF&tb=1&s=65"
+                                alt="Harry Potter fonts"></a><a
+                            href="https://www.fontspace.com/category/harry-potter"><img
+                                src="https://see.fontimg.com/api/rf5/MVZ6w/YTk4NWQ5NDA1NzkxNDVlOTk2ZGM2ZDc4M2VjNTQ4NTMudHRm/LSBBc3BpcmluZyBGdWxsIFN0YWNrIHdlYiBEZXZlbG9wZXI/harry-p.png?r=fs&h=81&w=1250&fg=000000&bg=FFFFFF&tb=1&s=65"
+                                alt="Harry Potter fonts"></a>
+                    </span>
+                </h1>
+                <div class="inline-profile-image" role="img" aria-label="Portrait of Mrittika Adhikary"></div>
+                <!-- <hr> -->
+                <!-- <p class="sub-text" italic></p> -->
+                <p class="bio-text1">I'm passionate about building meaningful digital experiences that are clean,
+                    intuitive, and user-focused. I love turning ideas into real-world solutions through code and
+                    continuously challenging myself to learn, improve, and grow as a developer.</p>
+                <hr>
+                <!-- <p class="bio-text2">Code . Cretae . Solve . Repeat.</p> -->
+
+                <div class="imp-links">
+                    <div class="social-links">
+                        <a href="https://github.com/mrittikaadhikary17-ctrl" class="social-icon" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/mrittika-adhikary-b15a86333?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                            class="social-icon" aria-label="LimkedIn">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+                        <a href="mailto:mrittikaadhikary17@gmail.com" class="social-icon" aria-label="Email">
+                            <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                    <div class="cta-group">
+                        <a href="resume/Mrittika_Adhikary_Resume.pdf" class="hp-btn primary-btn">
+                            <i class="fa-solid fa-download"></i>
+                            Download Resume</a>
+                        <a href="#contact" class="hp-btn primary-btn">
+                            <i class="fa-solid fa-envelope"></i>
+                            Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="img-section">
+                <!-- <div class="img"></div> -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (() => {
+            const bioText = document.querySelector('.bio-text1');
+            if (!bioText) return;
+
+            const words = bioText.textContent.trim().split(/\s+/);
+            const fragment = document.createDocumentFragment();
+
+            bioText.style.setProperty('--writing-duration', `${words.length * 55}ms`);
+
+            words.forEach((word, index) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'write-word';
+                wordSpan.textContent = word;
+                wordSpan.style.setProperty('--word-index', index);
+                fragment.append(wordSpan);
+                if (index < words.length - 1) fragment.append(' ');
+            });
+
+            bioText.replaceChildren(fragment);
+        })();
+    </script>
+
+    <div class="lower-page">
+        <div class="hall-sticky" aria-hidden="true">
+            <iframe id="hall-background-frame" class="hall-background-frame" src="enchanted-hall-background.html"
+                title="Animated enchanted hall" tabindex="-1"></iframe>
+        </div>
+        <main class="site-main">
+            <section id="education" class="section">
+                <div class="container">
+                    <h2 class="section-heading">Education</h2>
+                    <div class="ornament-divider"><span>✦</span></div>
+                    <div id="education-list" class="timeline"></div>
+                </div>
+            </section>
+
+            <section id="projects" class="section">
+                <div class="container">
+                    <h2 class="section-heading">Projects</h2>
+                    <div class="ornament-divider"><span>✦</span></div>
+                    <p class="section-subtitle reveal"
+                        style="text-align:center; color:#7b7569; margin-top:-0.5rem; margin-bottom:2rem;">A selection of
+                        spells cast in code</p>
+
+                    <div id="projects-list" class="project-carousel-host"></div>
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <div class="container">
+                    <h2 class="section-heading">Skills</h2>
+                    <div class="ornament-divider"><span>✦</span></div>
+                    <p class="reveal"
+                        style="text-align:center; color:#7b7569; letter-spacing:0.3em; text-transform:uppercase; font-family:'Cinzel', serif; font-size:0.72rem; margin-bottom:2rem;">
+                        The Apothecary — Poisons of Code &amp; Creativity</p>
+                    <iframe src="public/skills-apothecary.html" title="3D Apothecary Skills"
+                        style="width:100%; min-height:560px; border:0; display:block;" loading="eager"
+                        onload="const d=this.contentDocument;d.body.style.background='transparent';d.querySelector('.skills').style.padding='24px 20px 28px';d.querySelector('h1').style.display='none';this.style.height=(d.documentElement.scrollHeight+20)+'px';">
+                    </iframe>
+                    <div class="runes-section reveal">
+                        <p class="runes-title">Arcane Runes — Technologies</p>
+                        <div id="rune-grid" class="rune-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <div class="container">
+                    <h2 class="section-heading">Contact</h2>
+                    <div class="ornament-divider"><span>✦</span></div>
+                    <div class="contact-layout">
+                        <div class="contact-owl reveal from-left">
+                            <img src="img/Hogwarts-page/Hedwig.png" alt="Owl" class="Hedwig">
+                            <p>Hedwig awaits</p>
+                        </div>
+                        <div class="contact-card glass-card reveal from-right">
+                            <p class="lead">
+                                Have a project in mind or want to collaborate? Send a message and I will get back to
+                                you.
+                            </p>
+                            <form class="contact-form" action="mailto:mrittikaadhikary17@gmail.com" method="post"
+                                enctype="text/plain">
+                                <div class="form-field">
+                                    <input id="contact-name" name="name" type="text" autocomplete="name"
+                                        aria-label="Your name" placeholder="Your name" required>
+                                </div>
+                                <div class="form-field">
+                                    <input id="contact-email" name="email" type="email" autocomplete="email"
+                                        aria-label="Email address" placeholder="Email address" required>
+                                </div>
+                                <div class="form-field">
+                                    <input id="contact-github" name="github" type="url" autocomplete="url"
+                                        aria-label="GitHub profile (optional)" placeholder="GitHub profile (optional)">
+                                </div>
+                                <div class="form-field">
+                                    <input id="contact-linkedin" name="linkedin" type="url"
+                                        aria-label="LinkedIn profile (optional)"
+                                        placeholder="LinkedIn profile (optional)">
+                                </div>
+                                <div class="form-field">
+                                    <textarea id="contact-message" name="message" rows="3" maxlength="500"
+                                        aria-label="Short message" placeholder="Write a short message..."
+                                        required></textarea>
+                                </div>
+                                <button type="submit" class="cta-button contact-submit">Send an Owl</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Mrittika Adhikary — Crafted with magic &amp; code</p>
+        </footer>
+    </div>
+
+    <button id="owl-fab" class="owl-fab" aria-label="Open owl chatbot">
+        <img src="img/Hogwarts-page/bot/owl_chatbot.png" alt="" width="40" height="40" fill="none">
+        <!-- <svg viewBox="0 0 100 120" width="32" height="38" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="82" rx="28" ry="35" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+            <path d="M22 68 Q6 55 14 88 Q23 98 34 92 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)"
+                stroke-width="0.8" />
+            <path d="M78 68 Q94 55 86 88 Q77 98 66 92 Z" fill="#0f1528" stroke="rgba(201,168,76,0.2)"
+                stroke-width="0.8" />
+            <ellipse cx="50" cy="44" rx="24" ry="22" fill="#1a1f35" stroke="rgba(201,168,76,0.3)" stroke-width="1.2" />
+            <ellipse cx="50" cy="46" rx="18" ry="16" fill="#141929" />
+            <circle cx="41" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+            <circle cx="59" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+            <circle cx="41" cy="42" r="3.5" fill="#c9a84c" />
+            <circle cx="59" cy="42" r="3.5" fill="#c9a84c" />
+            <circle cx="41" cy="42" r="1.8" fill="#06080f" />
+            <circle cx="59" cy="42" r="1.8" fill="#06080f" />
+            <path d="M47 50 L50 55 L53 50 Z" fill="#c9a84c" opacity="0.8" />
+        </svg> -->
+    </button>
+
+    <div id="chat-panel" class="chat-panel">
+        <div class="chat-header">
+            <img src="img/Hogwarts-page/bot/owl_chatbot.png" alt="" width="30" height="30" fill="none">
+            <!-- <svg viewBox="0 0 100 120" width="28" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="50" cy="82" rx="28" ry="35" fill="#1a1f35" stroke="rgba(201,168,76,0.3)"
+                    stroke-width="1.2" />
+                <ellipse cx="50" cy="44" rx="24" ry="22" fill="#1a1f35" stroke="rgba(201,168,76,0.3)"
+                    stroke-width="1.2" />
+                <ellipse cx="50" cy="46" rx="18" ry="16" fill="#141929" />
+                <circle cx="41" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+                <circle cx="59" cy="42" r="7" fill="#06080f" stroke="rgba(201,168,76,0.5)" stroke-width="1" />
+                <circle cx="41" cy="42" r="3.5" fill="#c9a84c" />
+                <circle cx="59" cy="42" r="3.5" fill="#c9a84c" />
+            </svg> -->
+            <div>
+                <p class="chat-title">Hedwig</p>
+                <p class="chat-subtitle">Mrittika's Digital Familiar</p>
+            </div>
+            <div class="chat-status"><span class="chat-status-dot"></span>Online</div>
+        </div>
+        <div id="chat-messages" class="chat-messages"></div>
+        <div class="quick-questions">
+            <button>Skills</button>
+            <button>Projects</button>
+            <button>Contact</button>
+            <button>Hire her</button>
+        </div>
+        <div class="chat-input-row">
+            <input id="chat-input" class="chat-input" placeholder="Ask Hedwig..." />
+            <button id="chat-send" class="chat-send">Ã¢â€ â€˜</button>
+        </div>
+    </div>
+
+
+
+    <!-- <canvas id="glitter-canvas"></canvas>
+    <canvas id="trail-canvas"></canvas>
+
+
+    <section id="education" class="section">
+        <div class="container">
+            <h2 class="section-heading">Education</h2>
+            <div class="ornament-divider"><span>✦</span></div>
+            <div id="education-list" class="timeline"></div>
+        </div>
+    </section> -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="theme-toggle.js"></script>
+    <script src="contact-owl-animation.js"></script>
+    <script src="contact-form.js"></script>
+
+    <script>
+        (() => {
+            const music = document.getElementById('bg-music');
+            const button = document.getElementById('audio-toogle');
+            if (!(music instanceof HTMLAudioElement) || !(button instanceof HTMLButtonElement)) return;
+
+            const updateSoundControl = () => {
+                const isPlaying = !music.paused;
+                const isAudible = isPlaying && !music.muted;
+                button.dataset.audioState = isAudible ? 'on' : 'off';
+                button.setAttribute('aria-pressed', String(isAudible));
+                const label = music.paused
+                    ? 'Play background music'
+                    : music.muted
+                        ? 'Unmute background music'
+                        : 'Mute background music';
+                button.setAttribute('aria-label', label);
+                button.title = label;
+            };
+
+            button.addEventListener('click', () => {
+                if (!music.paused && !music.muted) {
+                    music.muted = true;
+                    updateSoundControl();
+                    return;
+                }
+
+                music.muted = false;
+                const playAttempt = music.play();
+                if (playAttempt) {
+                    playAttempt.catch((error) => {
+                        console.error('Background music could not be played.', error);
+                        updateSoundControl();
+                        button.title = 'Background music could not be played. Try again.';
+                    });
+                }
+                updateSoundControl();
+            });
+
+            music.addEventListener('play', updateSoundControl);
+            music.addEventListener('pause', updateSoundControl);
+            music.addEventListener('volumechange', updateSoundControl);
+            updateSoundControl();
+
+            const autoplayAttempt = music.play();
+            if (autoplayAttempt) autoplayAttempt.catch(updateSoundControl);
+        })();
+    </script>
+    <script src="house-theme.js"></script>
+    <script src="cookie-consent.js"></script>
+</body>
+
+</html>

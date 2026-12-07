@@ -1,0 +1,51 @@
+﻿# Environment variables
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Build and cache
+.cache/
+.vite/
+coverage/
+dist/
+
+# Local backup files and folders
+*-backup*/
+*_backup*/
+*before-*.html
+*.backup-*
+*- Copy.gitignore
+
+# Local editor settings
+.vscode/
+
+# Unused duplicate
+/skills-apothecary (1).html
+
+# Private credentials
+/backend/atlas-credentials.env
+
+# All backup files
+**/*backup*
+
+# Private credentials
+/backend/atlas-credentials.env
+
+# All backup files
+**/*backup*

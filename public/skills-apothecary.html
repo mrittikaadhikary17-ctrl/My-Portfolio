@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+
+    html[data-theme="day"] {
+      --text: #303936;
+      --dim: #66737a;
+      --gold: #8a6935;
+    }
+
+
+    :root {
+      --gold: #e0b95a;
+      --sub: #ecd08a;
+      --text: #f3ead6;
+      --dim: #a3acd0;
+      --rule: #e0b95a88;
+
+      --board-bg: linear-gradient(180deg, rgba(15, 24, 60, .94), rgba(8, 13, 36, .96));
+      --board-border: rgba(255, 255, 255, .08);
+      --board-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 28px 60px rgba(0, 0, 0, .55);
+
+      --bar-bg: linear-gradient(180deg, #3b2a10, #1d1406);
+      --bar-border: #5a4318;
+
+      --shelf: linear-gradient(90deg, transparent, #5a4326, #a8864a, #5a4326, transparent);
+      --shelf-shadow: 0 8px 18px #000c;
+    }
+
+    html[data-theme="day"] {
+      --gold: #8a5a1f;
+      --sub: #8a5a1f;
+      --text: #2a1b0b;
+      --dim: #5b4a35;
+      --rule: #8a5a1f88;
+
+      --board-bg: linear-gradient(180deg, #fdfaf2, #f0e6d0);
+      --board-border: #cdb584;
+      --board-shadow: inset 0 1px 0 #fff, 0 22px 46px rgba(110, 80, 35, .26);
+
+      --bar-bg: linear-gradient(180deg, #c6a768, #9c7a40);
+      --bar-border: #85662c;
+
+      --shelf: linear-gradient(90deg, transparent, #b79a63, #8a6a30, #b79a63, transparent);
+      --shelf-shadow: 0 6px 12px rgba(90, 60, 20, .25);
+    }
+
+    html[data-theme="day"] .cat {
+      color: #2a1b0b;
+    }
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--text);
+      font-family: 'Cinzel', Georgia, serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1px 1px at 20px 30px, #fff8, transparent),
+        radial-gradient(1px 1px at 90px 70px, #e0b95aaa, transparent),
+        radial-gradient(1.5px 1.5px at 140px 120px, #fff6, transparent),
+        radial-gradient(ellipse at 50% 15%, #16275a 0%, #0a1230 48%, #050816 100%);
+      background-size: 150px 150px, 210px 210px, 260px 260px, 100% 100%;
+      background-attachment: fixed;
+    }
+
+    .skills {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 20px 72px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--gold);
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px auto 18px;
+      max-width: 260px;
+      color: var(--gold);
+    }
+
+    .rule::before,
+    .rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e0b95a88);
+    }
+
+    .rule::after {
+      transform: scaleX(-1);
+    }
+
+    .sub {
+      font-size: clamp(10px, 2.1vw, 13px);
+      letter-spacing: .2em;
+      color: #ecd08a;
+      margin-bottom: 30px;
+    }
+
+    .board-wrap {
+      position: relative;
+      padding: 12px 0;
+    }
+
+    .board-wrap::before,
+    .board-wrap::after {
+      content: '';
+      position: absolute;
+      left: 3%;
+      right: 3%;
+      height: 18px;
+      z-index: 0;
+      /* background: linear-gradient(180deg, #3b2a10, #1d1406);
+      border: 1px solid #5a4318; */
+      background: var(--bar-bg);
+      border: 1px solid var(--bar-border);
+      border-radius: 8px;
+    }
+
+    .board-wrap::before {
+      top: 0;
+    }
+
+    .board-wrap::after {
+      bottom: 0;
+    }
+
+    .board {
+      position: relative;
+      z-index: 1;
+      border-radius: 22px;
+      display: flow-root;
+      padding: 0 clamp(10px, 3vw, 36px) clamp(18px, 3.5vw, 34px);
+      /* background: linear-gradient(180deg, rgba(15, 24, 60, .94), rgba(8, 13, 36, .96));
+      border: 1px solid rgba(255, 255, 255, .08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 28px 60px rgba(0, 0, 0, .55); */
+      background: var(--board-bg);
+      border: 1px solid var(--board-border);
+      box-shadow: var(--board-shadow);
+    }
+
+    .stage {
+      position: relative;
+      margin: 0 auto;
+    }
+
+    #gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 3vw, 30px) clamp(6px, 2vw, 24px);
+    }
+
+    .slot {
+      position: relative;
+      aspect-ratio: 1/.8;
+    }
+
+    @media (max-width:900px) {
+      .slot {
+        aspect-ratio: 1/.86;
+      }
+    }
+
+    @media (max-width:560px) {
+      .slot {
+        aspect-ratio: 1/.95;
+      }
+    }
+
+    .slot::after {
+      content: '';
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0;
+      height: 3px;
+      border-radius: 2px;
+      /* background: linear-gradient(90deg, transparent, #5a4326, #a8864a, #5a4326, transparent);
+      box-shadow: 0 8px 18px #000c; */
+      background: var(--shelf);
+      box-shadow: var(--shelf-shadow);
+    }
+
+    .cat {
+      margin-top: 10px;
+      font-size: clamp(11px, 1.9vw, 15px);
+      font-weight: 700;
+      letter-spacing: .05em;
+      line-height: 1.25;
+    }
+
+    .tech {
+      margin-top: 3px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: clamp(9px, 1.55vw, 12.5px);
+      line-height: 1.3;
+      color: var(--dim);
+    }
+
+    .note {
+      display: none;
+      margin-top: 20px;
+      color: var(--dim);
+      font-size: 13px;
+    }
+  </style>
+
+
+
+
+
+    <link rel="icon" type="image/jpeg" href="/img/main-page/magic-glass-wand-favicon.png">
+<title>Mrittika — The Wizarding Portfolio</title>
+</head>
+
+<body>
+  <main class="skills">
+    <h1>Skills</h1>
+    <!-- <div class="rule">Ã¢Å“Â¦</div>
+  <p class="sub">The Apothecary Ã¢â‚¬â€ Potions of Code &amp; Creativity</p> -->
+    <div class="board-wrap">
+      <div class="board">
+        <div class="stage" id="stage">
+          <canvas id="gl" aria-hidden="true"></canvas>
+          <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" id="note">3D view isnÃ¢â‚¬â„¢t available in this browser.</p>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // window.addEventListener('message', (event) => {
+    //   if (event.source !== window.parent) return;
+    //   if (event.data?.type !== 'portfolio-theme') return;
+
+    //   document.documentElement.dataset.theme =
+    //     event.data.theme === 'day' ? 'day' : 'night';
+    // });
+    window.addEventListener('message', (event) => {
+      if (event.source !== window.parent) return;
+      if (event.data?.type !== 'portfolio-theme') return;
+
+      const theme = event.data.theme;
+
+      if (theme !== 'day' && theme !== 'night') return;
+
+      document.documentElement.dataset.theme = theme;
+    });
+    /* EDIT HERE Ã¢â‚¬â€ a, m, b are the liquid's gradient (bottom, middle, top); level is the fill, 0 to 1 */
+    const POTIONS = [
+      { cat: 'Frontend', tech: 'HTML, CSS, JS, React', level: .64, a: '#4a0010', m: '#c4122c', b: '#ff6b2c' },
+      { cat: 'Backend', tech: 'Node, Express, PHP', level: .70, a: '#08164f', m: '#2457e0', b: '#4fa6ff' },
+      { cat: 'Database', tech: 'MySQL, MongoDB', level: .60, a: '#032e1b', m: '#0c9a55', b: '#58e48c' },
+      { cat: 'Programming', tech: 'C, Java, Python', level: .72, a: '#240a56', m: '#6f2bd0', b: '#b88cff' },
+      { cat: 'Tools', tech: 'Git, GitHub', level: .80, a: '#8f1500', m: '#f06a00', b: '#ffc42a' },
+      { cat: 'Design', tech: 'Figma, Canva', level: .66, a: '#4d0a38', m: '#cf2a8a', b: '#ff93cf' }
+    ];
+
+    const grid = document.getElementById('grid'), stage = document.getElementById('stage');
+    POTIONS.forEach(p => {
+      const c = document.createElement('div');
+      c.innerHTML = '<div class="slot"></div><p class="cat">' + p.cat + '</p><p class="tech">' + p.tech + '</p>';
+      grid.appendChild(c);
+    });
+    const slots = [...grid.querySelectorAll('.slot')];
+
+    try {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+      const scene = new THREE.Scene();
+      const cam = new THREE.OrthographicCamera(0, 100, 100, 0, -3000, 3000);
+      cam.position.z = 1000;
+
+      /* dim, deep-toned reflection map so glass picks up colour instead of white glare */
+      const ec = document.createElement('canvas'); ec.width = 512; ec.height = 256;
+      const ex = ec.getContext('2d');
+      const eg = ex.createLinearGradient(0, 0, 0, 256);
+      eg.addColorStop(0, '#1d2a66'); eg.addColorStop(.5, '#0a1030'); eg.addColorStop(1, '#04060d');
+      ex.fillStyle = eg; ex.fillRect(0, 0, 512, 256);
+      ex.filter = 'blur(6px)';
+      ex.fillStyle = '#7f8fd0'; ex.fillRect(60, 50, 46, 110);
+      ex.fillStyle = '#c9a25c'; ex.fillRect(255, 72, 28, 90);
+      ex.fillStyle = '#6a86c8'; ex.fillRect(400, 45, 58, 115);
+      const env = new THREE.CanvasTexture(ec); env.mapping = THREE.EquirectangularReflectionMapping;
+
+      function makeEnv(stops, boxes) {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+        const x = c.getContext('2d'), grad = x.createLinearGradient(0, 0, 0, 256);
+        stops.forEach((col, k) => grad.addColorStop(k / (stops.length - 1), col));
+        x.fillStyle = grad; x.fillRect(0, 0, 512, 256);
+        x.filter = 'blur(6px)';
+        boxes.forEach(b => { x.fillStyle = b[0]; x.fillRect(b[1], b[2], b[3], b[4]); });
+        const tex = new THREE.CanvasTexture(c);
+        tex.mapping = THREE.EquirectangularReflectionMapping;
+        return tex;
+      }
+      const envLight = makeEnv(
+        ['#fff6e0', '#e6d6b4', '#a58a58'],
+        [['#ffffff', 60, 50, 46, 110], ['#ffe9b8', 255, 72, 28, 90], ['#ffffff', 400, 45, 58, 115]]
+      );
+      scene.environment = env;
+
+      scene.add(new THREE.AmbientLight(0xffffff, .55));
+      const key = new THREE.DirectionalLight(0xffe0a8, 1.1); key.position.set(-2, 3, 5); scene.add(key);
+
+      const gc = document.createElement('canvas'); gc.width = gc.height = 128;
+      const gx = gc.getContext('2d'), gg = gx.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(.4, 'rgba(255,255,255,.3)'); gg.addColorStop(1, 'rgba(255,255,255,0)');
+      gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
+      const glowTex = new THREE.CanvasTexture(gc);
+
+      /* flask silhouette: radius, height */
+      const OUT = [[0, -1.15], [.45, -1.13], [.75, -1.0], [.98, -.75], [1.08, -.4], [1.08, -.05], [.98, .3], [.75, .6], [.45, .85], [.3, 1.0], [.27, 1.2], [.27, 1.4], [.34, 1.46], [.34, 1.56]];
+      const prof = new THREE.SplineCurve(OUT.map(p => new THREE.Vector2(p[0], p[1]))).getPoints(90)
+        .map(v => new THREE.Vector2(Math.max(v.x, 0), v.y));
+      const rAt = y => { let b = prof[0]; for (const v of prof) if (Math.abs(v.y - y) < Math.abs(b.y - y)) b = v; return b.x; };
+      const BOTTOM = -1.1, TOP_MAX = .62;
+
+      const gold = new THREE.MeshStandardMaterial({ color: 0xd9a93c, metalness: 1, roughness: .28 });
+      const corkMat = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: .95 });
+
+      const vs = 'varying vec3 vP; varying vec3 vN; varying vec3 vV;' +
+        'void main(){ vP=position; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }';
+      const liquidFS = 'uniform vec3 uA; uniform vec3 uM; uniform vec3 uB; uniform float uT; uniform float uLo; uniform float uHi; uniform float uL;' +
+        'varying vec3 vP; varying vec3 vN; varying vec3 vV;' +
+        'void main(){' +
+        ' float h=clamp((vP.y-uLo)/(uHi-uLo),0.,1.);' +
+        ' vec3 A2=mix(uA,uM,uL*.6);' +
+        ' vec3 col=mix(mix(A2,uM,smoothstep(0.,.55,h)),uB,smoothstep(.45,1.,h));' +
+        ' float ndv=abs(dot(normalize(vN),normalize(vV)));' +
+        ' float a=atan(vP.z,vP.x);' +
+        ' float v=sin(a*5.+vP.y*6.+uT*.8)*sin(vP.y*9.-uT*.6+a*3.);' +
+        ' col*=mix(.62,.92,uL)+mix(.5,.2,uL)*pow(ndv,1.5);' +
+        ' col+=smoothstep(.75,1.,abs(v))*uB*.3;' +
+        ' col+=pow(1.-ndv,2.5)*uM*.4;' +
+        ' col/=max(1.,max(col.r,max(col.g,col.b))*1.05);' +
+        ' gl_FragColor=vec4(col,.95); }';
+      const rimFS = 'uniform vec3 uC; varying vec3 vN; varying vec3 vV;' +
+        'void main(){ float f=pow(1.-abs(dot(normalize(vN),normalize(vV))),2.8); gl_FragColor=vec4(uC*f*1.1,f*.9); }';
+
+      const bottles = [];
+      POTIONS.forEach((p, i) => {
+        const A = new THREE.Color(p.a), M = new THREE.Color(p.m), B = new THREE.Color(p.b);
+        const spark = B.clone().lerp(new THREE.Color(1, 1, 1), .2);
+        const g = new THREE.Group();
+
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6),
+          new THREE.MeshBasicMaterial({ map: glowTex, color: M, transparent: true, opacity: .2, blending: THREE.AdditiveBlending, depthWrite: false }));
+        halo.position.set(0, 0, -1.5); halo.renderOrder = 0; g.add(halo);
+
+        const top = BOTTOM + p.level * (TOP_MAX - BOTTOM);
+        const lp = [new THREE.Vector2(0, BOTTOM)];
+        prof.forEach(v => { if (v.y > BOTTOM && v.y < top) lp.push(new THREE.Vector2(v.x * .91, v.y)); });
+        lp.push(new THREE.Vector2(rAt(top) * .91, top), new THREE.Vector2(0, top));
+        const liquidMat = new THREE.ShaderMaterial({
+          uniforms: { uA: { value: A }, uM: { value: M }, uB: { value: B }, uT: { value: 0 }, uLo: { value: BOTTOM }, uHi: { value: top }, uL: { value: 0 } },
+          vertexShader: vs, fragmentShader: liquidFS, transparent: true, depthWrite: false, side: THREE.DoubleSide
+        });
+        const liquid = new THREE.Mesh(new THREE.LatheGeometry(lp, 64), liquidMat);
+        liquid.renderOrder = 1; g.add(liquid);
+
+        const heart = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.8),
+          new THREE.MeshBasicMaterial({ map: glowTex, color: M, transparent: true, opacity: .3, blending: THREE.AdditiveBlending, depthWrite: false }));
+        heart.position.set(0, BOTTOM + (top - BOTTOM) * .45, .2); heart.renderOrder = 2; g.add(heart);
+
+        /* sparkles inside the liquid */
+        const N = 26, pos = new Float32Array(N * 3), seed = [];
+        for (let k = 0; k < N; k++) seed.push({ y: BOTTOM + Math.random() * (top - BOTTOM), a: Math.random() * 6.28, r: Math.random(), s: .12 + Math.random() * .25 });
+        const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const pts = new THREE.Points(pg, new THREE.PointsMaterial({
+          map: glowTex, color: spark, size: 6, sizeAttenuation: false,
+          transparent: true, opacity: .8, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending
+        }));
+        pts.renderOrder = 3; pts.frustumCulled = false; g.add(pts);
+
+        /* motes drifting around the bottle */
+        const MN = 14, mpos = new Float32Array(MN * 3), mseed = [];
+        for (let k = 0; k < MN; k++) mseed.push({ a: Math.random() * 6.28, r: 1.35 + Math.random() * .6, y: -1 + Math.random() * 2.6, s: .25 + Math.random() * .4 });
+        const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(mpos, 3));
+        const motes = new THREE.Points(mg, new THREE.PointsMaterial({
+          map: glowTex, color: B, size: 5, sizeAttenuation: false,
+          transparent: true, opacity: .7, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending
+        }));
+        motes.renderOrder = 3; motes.frustumCulled = false; g.add(motes);
+
+        /* glass tinted by the potion so reflections keep its colour */
+        const glass = new THREE.Mesh(new THREE.LatheGeometry(prof, 64),
+          new THREE.MeshBasicMaterial({
+            color: M.clone().multiplyScalar(.6).lerp(new THREE.Color(.25, .3, .45), .35), envMap: env,
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+          }));
+        glass.renderOrder = 4; g.add(glass);
+        const rim = new THREE.Mesh(new THREE.LatheGeometry(prof, 64),
+          new THREE.ShaderMaterial({
+            uniforms: { uC: { value: M.clone().lerp(B, .4) } }, vertexShader: vs, fragmentShader: rimFS,
+            transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+          }));
+        rim.scale.setScalar(1.012); rim.renderOrder = 5; g.add(rim);
+
+        const streakMat = new THREE.MeshBasicMaterial({ map: glowTex, color: B, transparent: true, opacity: .26, blending: THREE.AdditiveBlending, depthWrite: false });
+        const s1 = new THREE.Mesh(new THREE.PlaneGeometry(.2, 1.4), streakMat); s1.position.set(-.72, -.1, 1.1); s1.rotation.z = .12; s1.renderOrder = 6; g.add(s1);
+        const s2 = new THREE.Mesh(new THREE.PlaneGeometry(.11, .5), streakMat); s2.position.set(.78, -.35, 1.1); s2.rotation.z = -.1; s2.renderOrder = 6; g.add(s2);
+
+        /* royal fittings: gold cap, collar, foot, twin vines, gem */
+        const cork = new THREE.Mesh(new THREE.CylinderGeometry(.31, .23, .5, 28), corkMat); cork.position.y = 1.62; g.add(cork);
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .12, 28), gold); cap.position.y = 1.93; g.add(cap);
+        const knob = new THREE.Mesh(new THREE.SphereGeometry(.14, 20, 16), gold); knob.position.y = 2.05; g.add(knob);
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(.33, .055, 12, 40), gold); collar.rotation.x = Math.PI / 2; collar.position.y = 1.4; g.add(collar);
+        const foot = new THREE.Mesh(new THREE.TorusGeometry(.62, .055, 12, 48), gold); foot.rotation.x = Math.PI / 2; foot.position.y = -1.1; g.add(foot);
+        [1, -1].forEach(dir => {
+          const curve = new THREE.CatmullRomCurve3(Array.from({ length: 60 }, (_, k) => {
+            const t = k / 59, y = .35 + t * 1.05, a = dir * (t * Math.PI * 6) + i;
+            const r = rAt(y) + .045; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+          }));
+          g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, .016, 6, false), gold));
+        });
+        const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.1), new THREE.MeshStandardMaterial({ color: M, emissive: M, emissiveIntensity: .7, metalness: .3, roughness: .2 }));
+        gem.position.set(0, 1.4, .38); gem.scale.y = 1.4; g.add(gem);
+
+        scene.add(g);
+        bottles.push({
+          g, liquidMat, halo, heart, pts, pos, seed, motes, mpos, mseed, top,
+          tz: 0, hover: 0, base: { x: 0, y: 0, s: 1 },
+          glass, rim, streak: streakMat, A, M, B,
+          glassDark: glass.material.color.clone(),
+          rimDark: rim.material.uniforms.uC.value.clone()
+        });
+      });
+
+      let hb = .17, hh = .24;
+      function applyTheme() {
+        const light = document.documentElement.dataset.theme === 'day';
+        scene.environment = light ? envLight : env;
+        hb = light ? .3 : .17;
+        hh = light ? .26 : .24;
+        const blend = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+
+        corkMat.color.set(light ? 0x9c6c40 : 0x5a3a22);
+
+        bottles.forEach(b => {
+          b.halo.material.blending = blend;
+          b.heart.material.blending = blend;
+
+          b.glass.material.blending = blend;
+          b.glass.material.opacity = light ? .12 : 1;
+          b.glass.material.color.copy(light ? new THREE.Color(1, 1, 1) : b.glassDark);
+          b.glass.material.envMap = light ? envLight : env;
+          b.glass.material.needsUpdate = true;
+
+          b.rim.material.blending = blend;
+          b.rim.material.uniforms.uC.value.copy(
+            light ? b.M.clone().lerp(b.B, .35) : b.rimDark
+          );
+
+          b.liquidMat.uniforms.uL.value = light ? 1 : 0;
+
+          b.streak.blending = blend;
+          b.streak.color.set(light ? 0xffffff : b.B);
+          b.streak.opacity = light ? .55 : .26;
+
+          b.pts.material.blending = blend;
+          b.pts.material.opacity = light ? .9 : .8;
+
+          b.motes.material.blending = blend;
+          b.motes.material.color.copy(light ? b.M : b.B);
+          b.motes.material.opacity = light ? .6 : .7;
+        });
+      }
+
+      new MutationObserver(applyTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+      applyTheme();
+
+      let W = 0, H = 0;
+      function layout() {
+        W = stage.clientWidth; H = stage.clientHeight;
+        renderer.setSize(W, H, false);
+        cam.right = W; cam.top = H; cam.updateProjectionMatrix();
+        const sr = stage.getBoundingClientRect();
+        slots.forEach((el, i) => {
+          const r = el.getBoundingClientRect(), s = (r.height * .66) / 3.15;
+          const b = bottles[i].base;
+          b.s = s; b.x = r.left - sr.left + r.width / 2; b.y = H - (r.bottom - sr.top - 7) + 1.15 * s;
+          bottles[i].g.scale.setScalar(s);
+        });
+      }
+      /* pull the first row up so the space above the bottles equals the space below the labels */
+      function trimTop() {
+        const pb = parseFloat(getComputedStyle(stage.parentElement).paddingBottom) || 30;
+        const gapTop = slots[0].getBoundingClientRect().height - 7 - 3.4 * bottles[0].base.s;
+        stage.style.marginTop = (pb - gapTop) + 'px';
+      }
+      new ResizeObserver(() => { layout(); trimTop(); }).observe(stage); layout(); trimTop();
+
+      let mx = -1e4, my = -1e4;
+      stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); mx = e.clientX - r.left; my = H - (e.clientY - r.top); });
+      stage.addEventListener('pointerleave', () => { mx = my = -1e4; });
+
+      let last = performance.now(), visible = true;
+      new IntersectionObserver(en => { visible = en[0].isIntersecting; }).observe(stage);
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (!visible) return;
+        const dt = Math.min((now - last) / 1000, .05), t = now / 1000; last = now;
+        const sp = reduce ? .15 : 1;
+        bottles.forEach((b, i) => {
+          const { x, y, s } = b.base;
+          const dx = mx - x, dy = my - (y + s * .4);
+          const near = Math.hypot(dx, dy) < s * 1.9 ? 1 : 0;
+          b.hover += (near - b.hover) * .12;
+          b.tz += ((near ? -Math.max(-.35, Math.min(.35, dx / (s * 3))) : 0) - b.tz) * .1;
+          const bob = reduce ? 0 : Math.sin(t * 1.2 + i * 1.3) * s * .025;
+          b.g.position.set(x, y + bob + b.hover * s * .05, 0);
+          b.g.rotation.z = b.tz + (reduce ? 0 : Math.sin(t * .8 + i) * .02);
+          b.g.scale.setScalar(s * (1 + b.hover * .06));
+          b.liquidMat.uniforms.uT.value = t * sp;
+          const pulse = .5 + .5 * Math.sin(t * 1.6 * sp + i * 2);
+          b.heart.material.opacity = hh + .14 * pulse + b.hover * .1;
+          b.halo.material.opacity = hb + .08 * pulse + b.hover * .1;
+          for (let k = 0; k < b.seed.length; k++) {
+            const o = b.seed[k]; o.y += o.s * dt * sp; if (o.y > b.top - .05) o.y = BOTTOM + .05;
+            const rr = rAt(o.y) * .8 * o.r;
+            b.pos[k * 3] = Math.cos(o.a + t * .3 * sp) * rr; b.pos[k * 3 + 1] = o.y; b.pos[k * 3 + 2] = Math.sin(o.a + t * .3 * sp) * rr;
+          }
+          b.pts.geometry.attributes.position.needsUpdate = true;
+          for (let k = 0; k < b.mseed.length; k++) {
+            const o = b.mseed[k]; o.y += o.s * dt * .5 * sp; if (o.y > 1.9) o.y = -1;
+            const a = o.a + t * .25 * sp;
+            b.mpos[k * 3] = Math.cos(a) * o.r; b.mpos[k * 3 + 1] = o.y; b.mpos[k * 3 + 2] = Math.sin(a) * o.r;
+          }
+          b.motes.geometry.attributes.position.needsUpdate = true;
+        });
+        renderer.render(scene, cam);
+      }
+      requestAnimationFrame(frame);
+    } catch (err) {
+      console.error(err);
+      document.getElementById('note').style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>
