@@ -162,7 +162,7 @@
 // // //                 from,
 // // //                 to: [recipient],
 // // //                 reply_to: contact.email,
-// // //                 subject: contact.subject || `Portfolio contact from ${contact.name}`,
+// // //                 subject: 'Mrittika Adhikary | Portfolio',
 // // //                 text
 // // //             }),
 // // //             signal: AbortSignal.timeout(8000)
@@ -208,7 +208,7 @@
 // //             from,
 // //             to: [recipient],
 // //             replyTo: contact.email,
-// //             subject: contact.subject || `Portfolio contact from ${contact.name}`,
+// //             subject: 'Mrittika Adhikary | Portfolio',
 // //             text
 // //         });
 
@@ -542,7 +542,7 @@ export async function sendEmailNotification(contact) {
             from,
             to: [recipient],
             replyTo: contact.email,
-            subject: contact.subject || `Portfolio contact from ${contact.name}`,
+            subject: 'Mrittika Adhikary | Portfolio',
             text
         });
 
