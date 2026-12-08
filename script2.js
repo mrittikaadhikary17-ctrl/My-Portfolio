@@ -133,7 +133,7 @@ const potionSkills = [
   { label: 'MySQL', pct: 72, color: '#4DA89C', potion: 'Crimson Serum' },
   { label: 'Tailwind CSS', pct: 75, color: '#34d399', potion: "Sage's Essence" },
   { label: 'Git & Git Hub', pct: 73, color: '#B84A5A', potion: 'Mystic Ink' },
-  { label: 'Figma with UI/UX', pct: 80, color: '#f9a8d4', potion: 'Rosewater Charm' },
+  { label: 'Figma', pct: 80, color: '#f9a8d4', potion: 'Rosewater Charm' },
   { label: 'Canva', pct: 72, color: '#00c4cc', potion: 'Creative Elixir' },
 ];
 
@@ -158,7 +158,7 @@ const runeSkills = [
   { label: 'Tailwind CSS', icon: 'devicon-tailwindcss-plain colored' },
   { label: 'Git & Git Hub', icon: 'devicon-git-plain colored' },
   {
-    label: 'Figma with UI/UX',
+    label: 'Figma',
     logo: '<svg class="figma-logo" viewBox="0 0 32 48" aria-hidden="true"><path fill="#f24e1e" d="M8 0h8v16H8a8 8 0 0 1 0-16Z"/><circle cx="24" cy="8" r="8" fill="#ff7262"/><path fill="#a259ff" d="M8 16h8v16H8a8 8 0 0 1 0-16Z"/><circle cx="24" cy="24" r="8" fill="#1abcfe"/><path fill="#0acf83" d="M8 32h8v8a8 8 0 0 1-16 0 8 8 0 0 1 8-8Z"/></svg>',
   },
   {
@@ -281,8 +281,8 @@ function populateSections() {
   }
 
   if (runes) {
-    runes.innerHTML = runeSkills.map((item) => `
-      <div class="rune-item" aria-label="${item.label}">
+    runes.innerHTML = runeSkills.map((item, index) => `
+      <div class="rune-item ${index % 2 === 0 ? 'wind-from-left' : 'wind-from-right'}" style="--wind-delay: ${index * 75}ms" aria-label="${item.label}">
         <div class="rune-hex">
           ${item.logo ?? `<i class="${item.icon}" aria-hidden="true"></i>`}
         </div>
@@ -292,6 +292,33 @@ function populateSections() {
   }
 }
 
+function initRuneWind() {
+  const runeGrid = document.getElementById('rune-grid');
+
+  if (!runeGrid || !runeGrid.children.length) return;
+
+  const revealRunes = () => {
+    runeGrid.querySelectorAll('.rune-item').forEach((item) => {
+      item.classList.add('wind-arrived');
+    });
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    revealRunes();
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealRunes();
+        observer.unobserve(runeGrid);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+  observer.observe(runeGrid);
+}
 function initReveal() {
   const revealItems = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
@@ -516,6 +543,7 @@ function initProjectCarousel(container, projectCount) {
 
 function init() {
   populateSections();
+  initRuneWind();
   initReveal();
   initPotions();
   initChatbot();
