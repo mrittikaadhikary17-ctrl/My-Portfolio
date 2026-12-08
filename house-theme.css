@@ -12,8 +12,12 @@
     box-shadow: 0 4px 12px var(--hero-house-glow);
 }
 
-#home .description-section > hr {
+/* #home .description-section > hr {
     border-color: var(--hero-house-secondary);
+} */
+
+#home .description-section > hr {
+    border-color: rgba(132, 98, 48, 0.65);
 }
 
 #home .social-links i,
