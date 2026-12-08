@@ -615,7 +615,7 @@ function finishIntro() {
 
     renderer.render(scene, camera);
 
-    if (t > 7) revealHouses();
+    if (t > 5) revealHouses();
   }
   animate();
 })();
