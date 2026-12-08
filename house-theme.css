@@ -12,13 +12,10 @@
     box-shadow: 0 4px 12px var(--hero-house-glow);
 }
 
-/* #home .description-section > hr {
-    border-color: var(--hero-house-secondary);
-} */
-
 #home .description-section > hr {
     border-color: var(--hero-house-secondary);
 }
+
 
 #home .social-links i,
 #home .cta-group a {
