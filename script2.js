@@ -53,8 +53,7 @@ const projects = [
       { label: 'LIVE DEMO', href: '#home', kind: 'primary' },
       {
         label: 'GITHUB',
-        href: 'https://github.com/mrittikaadhikary17-ctrl',
-        kind: 'secondary',
+href: 'https://github.com/mrittikaadhikary17-ctrl/My-Portfolio',        kind: 'secondary',
         external: true,
       },
     ],
